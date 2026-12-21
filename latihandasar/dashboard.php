@@ -23,12 +23,12 @@ if (isset($_POST['logout'])) {
     <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dashboard · Buku Tamu</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <?php include "layout/header.html" ?>
-   <h1>SELAMAT DATANG <?= isset($_SESSION['username']) ? $_SESSION['username'] : 'User' ?></h1>
+   <h1>SELAMAT DATANG <?= htmlspecialchars($_SESSION['username'] ?? 'User') ?></h1>
     <form action="dashboard.php" method="POST">
         <button type="submit" name="logout">Logout</button>
     </form>

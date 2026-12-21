@@ -1,55 +1,53 @@
-# 📚 Latihan Dasar PHP
+# 📚 Latihan Dasar PHP: Login & Register
 
-Repositori ini berisi kumpulan latihan dasar dan contoh kode untuk mempelajari bahasa pemrograman **PHP** (Hypertext Preprocessor). Proyek ini ditujukan bagi pemula yang ingin memahami konsep-konsep inti dari PHP.
+Latihan PHP native: sistem **registrasi, login, dan dashboard** berbasis session dengan database MySQL. Dibuat untuk mata kuliah Pemrograman Aplikasi Web.
 
-## 🚀 Fitur Utama
+![PHP](https://img.shields.io/badge/PHP-8-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-mysqli-4479A1?logo=mysql&logoColor=white)
 
-* **Sintaks Dasar:** Contoh-contoh penggunaan variabel, operator, dan struktur kontrol (if/else, switch).
-* **Struktur Data:** Latihan mengenai array (indeks dan asosiatif).
-* **Fungsi:** Penerapan fungsi bawaan (built-in) dan pembuatan fungsi kustom.
-* **Pengenalan Formulir (Basic Form Handling):** Contoh sederhana untuk mengirim dan memproses data formulir (input HTML).
+## ✨ Fitur
 
-## 🛠️ Persyaratan
+- **Register & login** dengan session PHP
+- **Dashboard terproteksi**: hanya bisa diakses setelah login, ada tombol logout
+- **Keamanan dasar**
+  - Prepared statements (`mysqli::prepare`), aman dari SQL injection
+  - Password disimpan dengan `password_hash` (bcrypt); akun lama dengan hash SHA-256 otomatis di-upgrade saat login
+  - Output di-escape dengan `htmlspecialchars`, aman dari XSS
+  - `session_regenerate_id` setelah login, mencegah session fixation
 
-Untuk menjalankan kode-kode PHP dalam repositori ini, Anda memerlukan lingkungan server lokal seperti:
+## 📂 Struktur
 
-* **XAMPP**
-* **WAMP**
-* **MAMP**
-* **Laragon**
+```
+latihandasar/
+├── index.php        # Halaman utama
+├── register.php     # Form & logika registrasi
+├── login.php        # Form & logika login
+├── dashboard.php    # Halaman setelah login + logout
+├── service/
+│   └── database.php # Koneksi MySQL
+├── layout/          # Header & footer
+└── style.css
+```
 
-Pastikan Anda meletakkan folder proyek ini di direktori *root* server lokal Anda (misalnya, folder `htdocs` pada XAMPP) dan mengaktifkan layanan **Apache**.
+## 🚀 Cara Menjalankan
 
-## 💻 Cara Menjalankan Proyek
+1. Jalankan Apache + MySQL (XAMPP / Laragon / Herd).
+2. Buat database dan tabel:
 
-1.  **Clone Repositori:**
-    ```bash
-    git clone [https://github.com/disyyy/latihandasar.git](https://github.com/disyyy/latihandasar.git)
-    ```
+   ```sql
+   CREATE DATABASE bukutamu;
+   USE bukutamu;
+   CREATE TABLE user (
+       id INT AUTO_INCREMENT PRIMARY KEY,
+       username VARCHAR(50) NOT NULL UNIQUE,
+       password VARCHAR(255) NOT NULL
+   );
+   ```
 
-2.  **Pindahkan ke Direktori Server:**
-    Pindahkan folder `latihandasar` ke direktori server lokal Anda (misalnya: `C:\xampp\htdocs\latihandasar`).
+3. Sesuaikan kredensial di `latihandasar/service/database.php` bila perlu.
+4. Salin folder ke `htdocs`, lalu buka `http://localhost/latihandasar/latihandasar/`.
+   Atau tanpa XAMPP: `php -S localhost:8000 -t latihandasar` lalu buka `http://localhost:8000`.
 
-3.  **Akses melalui Browser:**
-    Buka browser Anda dan akses proyek melalui URL berikut:
-    ```
-    http://localhost/latihandasar/
-    ```
-    *(URL dapat bervariasi tergantung pada konfigurasi file di dalam folder)*
+## 👤 Author
 
-## 📂 Struktur Folder
-
-Walaupun repositori ini masih dasar, berikut adalah perkiraan struktur yang mungkin ada:
-latihandasar/ ├── latihandasar/ │ ├── index.php # File utama atau dashboard (jika ada) │ ├── 01_dasar_sintaks.php │ ├── 02_kondisi.php │ ├── 03_perulangan.php │ ├── 04_fungsi.php │ └── ... ├── README.md # File yang sedang Anda baca └── .gitignore
-
-
-## 👥 Kontribusi
-
-Jika Anda menemukan kesalahan, ingin memberikan saran perbaikan, atau menambahkan contoh latihan baru, silakan lakukan *fork* repositori ini dan kirimkan *Pull Request*. Kontribusi sangat dihargai!
-
-## 📜 Lisensi
-
-Proyek ini berada di bawah lisensi [MIT License](https://opensource.org/licenses/MIT). *(Anda dapat mengubah atau menghapus bagian ini jika menggunakan lisensi yang berbeda)*
-
----
-**Happy Coding!** 🎉
+**Syafiq Albari** · [GitHub](https://github.com/disyyy)

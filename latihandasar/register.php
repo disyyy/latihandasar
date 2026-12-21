@@ -17,15 +17,15 @@ if (isset($_POST['register'])) {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    // Algoritma sha256 menghasilkan hash sepanjang 64 karakter heksadesimal
-    $hash_password = hash("sha256", $password);
+    // password_hash memakai bcrypt + salt acak (lebih aman dari SHA-256 biasa)
+    $hash_password = password_hash($password, PASSWORD_DEFAULT);
 
     try {
-        // Tambahkan user baru kedatabase
-        $sql = "INSERT INTO user (username, password) VALUES ('$username', '$hash_password')";
-        
-        // Cek Konfirmasi Password
-        if ($db->query($sql)) {
+        // Prepared statement: aman dari SQL injection
+        $stmt = $db->prepare("INSERT INTO user (username, password) VALUES (?, ?)");
+        $stmt->bind_param("ss", $username, $hash_password);
+
+        if ($stmt->execute()) {
             // Jika berhasil
             echo "<script>alert('User Baru berhasil ditambahkan!');</script>";
             $_register_message = "User Baru Berhasil ditambahkan";
@@ -47,8 +47,6 @@ if (isset($_POST['register'])) {
     $db->close(); // Tutup koneksi database
 }
 
-// Perlu diingat: Penggunaan SHA256 dan interpolasi variabel di query ($sql) tidak aman.
-// Sebaiknya gunakan password_hash/password_verify dan Prepared Statements.
 
 ?>
 <!DOCTYPE html>
@@ -56,14 +54,14 @@ if (isset($_POST['register'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Register · Buku Tamu</title>
     <link rel="stylesheet" href="style.css"> 
 </head>
 <body>
     <?php include "layout/header.html" ?>
     <main>
         <h3>DAFTAR AKUN</h3>
-        <i><?= $_register_message ?></i>
+        <i><?= htmlspecialchars($_register_message) ?></i>
         <form action="register.php" method="POST">
             <input type="text" placeholder="Username" name="username"/>
             <input type="password" placeholder="Password" name="password"/>

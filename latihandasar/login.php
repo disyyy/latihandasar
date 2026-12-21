@@ -13,30 +13,42 @@ if (isset($_POST['login'])) {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    // Algoritma sha256 menghasilkan hash sepanjang 64 karakter heksadesimal
-    $hash_password = hash("sha256", $password);
+    // Prepared statement: input pengguna tidak pernah ditempel langsung ke query (aman dari SQL injection)
+    $stmt = $db->prepare("SELECT username, password FROM user WHERE username = ?");
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $data = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
 
-    // cek Username pada database
-    $sql = "SELECT * FROM user WHERE username='$username' AND password='$hash_password'";
-    
-    $result = $db->query($sql);
+    $valid = false;
+    if ($data) {
+        if (password_verify($password, $data["password"])) {
+            $valid = true;
+        } elseif (hash_equals($data["password"], hash("sha256", $password))) {
+            // Akun lama (hash SHA-256): izinkan login sekali, lalu upgrade ke password_hash
+            $valid = true;
+            $newHash = password_hash($password, PASSWORD_DEFAULT);
+            $up = $db->prepare("UPDATE user SET password = ? WHERE username = ?");
+            $up->bind_param("ss", $newHash, $data["username"]);
+            $up->execute();
+            $up->close();
+        }
+    }
 
-    if ($result->num_rows > 0) {
-        $data = $result->fetch_assoc();
+    if ($valid) {
+        session_regenerate_id(true);
         $_SESSION["username"] = $data["username"];
         $_SESSION["is_login"] = true;
-        
+
         header("location:dashboard.php");
         exit();
     } else {
         echo "<script>alert('Akun GAGAL, Silahkan Coba Lagi!');</script>";
     }
-    
+
     $db->close();
 }
 
-// Perlu diingat: Penggunaan SHA256 dan interpolasi variabel di query ($sql) tidak aman.
-// Sebaiknya gunakan password_hash/password_verify dan Prepared Statements.
 
 ?>
 <!DOCTYPE html>
@@ -44,7 +56,7 @@ if (isset($_POST['login'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Login · Buku Tamu</title>
     <link rel="stylesheet" href="style.css"> 
 </head>
 <body>
