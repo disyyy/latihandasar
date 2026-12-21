@@ -1,6 +1,6 @@
 # 📚 Latihan Dasar PHP: Login & Register
 
-Latihan PHP native: sistem **registrasi, login, dan dashboard** berbasis session dengan database MySQL. Dibuat untuk mata kuliah Pemrograman Aplikasi Web.
+Latihan PHP native: sistem **registrasi, login, dan dashboard** berbasis session dengan database MySQL.
 
 ![PHP](https://img.shields.io/badge/PHP-8-777BB4?logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-mysqli-4479A1?logo=mysql&logoColor=white)
